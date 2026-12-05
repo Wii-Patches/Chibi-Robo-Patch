@@ -55,3 +55,12 @@ python3 tools/check.py        # consistency checks
 ```
 
 `tools/dtest.py` is the Dolphin test harness (GDB-stub memory access, pipe input).
+
+Copyright (c) 2026 quatric
+
+
+---
+
+## Contact
+
+- Discord: https://discord.gg/GDsUqK498S
