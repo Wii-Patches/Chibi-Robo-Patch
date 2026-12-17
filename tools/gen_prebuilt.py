@@ -6,6 +6,7 @@
 The retail DOL can instead be given as CHIBI_DOL_R24J01.  The JSON is what the
 patcher ships and reads; end users do not need devkitPPC or any game files here.
 """
+
 import json
 import os
 import sys
@@ -19,27 +20,27 @@ import gen
 
 
 def dol_for(region):
-    env = os.environ.get('CHIBI_DOL_' + region)
+    env = os.environ.get("CHIBI_DOL_" + region)
     if env:
         return Dol(env)
-    base = os.environ.get('CHIBI_DOLS')
+    base = os.environ.get("CHIBI_DOLS")
     if base:
-        p = os.path.join(base, region + '.dol')
+        p = os.path.join(base, region + ".dol")
         if os.path.exists(p):
             return Dol(p)
-    sys.exit('set CHIBI_DOLS=<dir with %s.dol> or CHIBI_DOL_%s=<path>' % (region, region))
+    sys.exit("set CHIBI_DOLS=<dir with %s.dol> or CHIBI_DOL_%s=<path>" % (region, region))
 
 
 def main():
     os.makedirs(PREBUILT, exist_ok=True)
     for region in REGIONS:
         f = gen.build(dol_for(region))
-        path = os.path.join(PREBUILT, 'pad_%s.json' % region)
-        with open(path, 'w') as fh:
+        path = os.path.join(PREBUILT, "pad_%s.json" % region)
+        with open(path, "w") as fh:
             json.dump(dump(f), fh, indent=1)
-            fh.write('\n')
-        print('pad %s  %d ops -> %s' % (region, len(f.ops), os.path.relpath(path)))
+            fh.write("\n")
+        print("pad %s  %d ops -> %s" % (region, len(f.ops), os.path.relpath(path)))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
